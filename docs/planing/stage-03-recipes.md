@@ -230,7 +230,7 @@ alergia a los mariscos podría recibir la receta cacheada de otro que no la tien
 | `id` | uuid | PK |
 | `user_id` | uuid | FK a `User` |
 | `quota_date` | date | día UTC |
-| `used` | int | default 0 |
+| `currentCount` | int | default 0 |
 | `updated_at` | timestamptz | |
 
 Índice único `(user_id, quota_date)`. El día se calcula en UTC y el corte es
@@ -520,6 +520,7 @@ con la plantilla.
 ## Documentación relacionada
 
 - [Stage 02 — Perfil de usuario y preferencias](./stage-02-profile.md)
+- [Modelo de datos de recetas](../architecture/recipes.md)
 - [Etapas 04–10 (bosquejo)](./stages-04-10.md)
 - [Workflow de spec-driven testing](../roadmap/ai/spec-driven-testing.md)
 - [Plantilla de reporte de la suite](../templates/spec-test-report-template.md)

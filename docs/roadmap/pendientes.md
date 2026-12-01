@@ -19,7 +19,7 @@ Al cerrar una etapa se pueden detectar mejoras que no forman parte de su alcance
 
 ## Última actualización
 
-2026-11-20
+2026-11-30
 
 ---
 
@@ -97,7 +97,42 @@ Origen: [`docs/reports/stage-02-profile-spec-tests.md`](../reports/stage-02-prof
 
 ---
 
+## Etapa 03 — Recetas
+
+Etapa en curso. Origen: [`stage-03-recipes.md`](../planing/stage-03-recipes.md).
+
+### Revisar si una respuesta desde caché debe consumir cuota
+
+- [ ] Decidir con la app funcionando si `cacheHit: true` sigue descontando una generación.
+- Dónde: [`docs/specs/stage-03-recipes.md`](../specs/stage-03-recipes.md) — regla 3 de `POST /generate` y decisión 3.
+- Qué falta: medir con datos reales cuántos aciertos de caché hay por usuario y día. Si son frecuentes, cambiar la regla a "no consume" y enmendar la spec con fecha.
+- Por qué: hoy la regla cobra una generación cuando no se llamó al modelo y el costo fue cero. Se dejó así a propósito para no cambiar el alcance durante la implementación; queda como decisión abierta, no como error.
+
+### Historial de generaciones del día
+
+- [ ] Guardar las generaciones del día y mostrar en pantalla lo que el usuario generó.
+- Qué falta: tabla de generaciones con el `id` de la entrada de caché, vencimiento diario, endpoint de consulta y pantalla propia.
+- Por qué: hoy un borrador no existe en la base hasta que el usuario lo guarda, así que si genera tres recetas y cierra la app, las pierde. Además daría evidencia para responder "¿por qué me cobraste 4?". Es una función, no un detalle de la cuota: el contador ya cuenta recetas distintas sin necesitarla.
+
+### Persistir la `Idempotency-Key` en el frontend
+
+- [ ] Guardar la clave del intento en `sessionStorage` antes de enviar y leerla al cargar la página.
+- Dónde: todavía no existe; corresponde a la etapa del frontend de recetas.
+- Qué falta: guardar la clave junto con los datos del formulario, borrarla al recibir `200`, reenviarla si hay un envío sin confirmar, y rotarla cuando el usuario cambia los datos.
+- Por qué: recargar la página o sufrir un corte de conexión pierde la clave; el reenvío crea una nueva, cae en caché y descuenta cuota de más. Con la misma clave, el servidor devuelve la respuesta guardada sin cobrar.
+
+### Persistir el último borrador en el frontend
+
+- [ ] Guardar el borrador generado en el almacenamiento del navegador.
+- Dónde: todavía no existe; corresponde a la etapa del frontend de recetas.
+- Qué falta: guardar el último resultado, restaurarlo al recargar y definir cuándo se descarta.
+- Por qué: la receta no está en la base hasta que el usuario la guarda, y TanStack Query la tiene solo en memoria. Un F5 durante la generación hace perder una receta que ya se cobró.
+
+---
+
 ## Referencias
 
 - [`docs/planing/stage-02-profile.md`](../planing/stage-02-profile.md)
+- [`docs/planing/stage-03-recipes.md`](../planing/stage-03-recipes.md) — origen de los pendientes de recetas.
+- [`docs/specs/stage-03-recipes.md`](../specs/stage-03-recipes.md) — contrato vigente de la etapa 03.
 - [`docs/roadmap/notes.md`](./notes.md) — tecnologías pendientes de aprender.
